@@ -18,8 +18,7 @@ listContacts :: IORef [Contact] -> IO [Contact]
 listContacts = readIORef
 
 saveContacts :: FilePath -> [Contact] -> IO ()
-saveContacts file contacts = writeFile file (unlines (map (
- -> fst r ++ "," ++ snd r) contacts))
+saveContacts file contacts = writeFile file (unlines (map (\r -> fst r ++ "," ++ snd r) contacts))
 
 loadContacts :: FilePath -> IO [Contact]
 loadContacts file = do
@@ -27,8 +26,7 @@ loadContacts file = do
   if not ex then return [] else do
     content <- readFile file
     let rows = lines content
-    return $ map (
-ow -> let (n,rest) = break (==',') row in (n, drop 1 rest)) rows
+    return $ map (\row -> let (n,rest) = break (==',') row in (n, drop 1 rest)) rows
 
 main :: IO ()
 main = do

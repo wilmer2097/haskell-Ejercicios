@@ -14,8 +14,7 @@ loadContacts file = do
   ex <- doesFileExist file
   if not ex then return [] else do
     content <- readFile file
-    return $ map (
-ow -> let (n,rest) = break (==',') row in (n, drop 1 rest)) (lines content)
+    return $ map (\row -> let (n,rest) = break (==',') row in (n, drop 1 rest)) (lines content)
 
 main :: IO ()
 main = do
